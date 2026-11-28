@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102743">
+  <meta name="description" content="Temel elektrik devreleri için Türkçe, çevrimdışı çalışabilen etkileşimli alıştırmalar.">
+  <title>Devre Laboratuvarı</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./ikon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./ikon-192.png">
+  <link rel="stylesheet" href="./stil.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="ust">
+    <div class="kapsayici">
+      <h1>Devre Laboratuvarı</h1>
+      <p>Temel elektrik devrelerini çöz, adım adım geri bildirim al.</p>
+    </div>
+  </header>
+  <main class="kapsayici">
+    <section class="araclar" aria-label="Alıştırma ayarları">
+      <div><label for="tur">Alıştırma türü</label><select id="tur"></select></div>
+      <button id="set" type="button">10 soruluk set başlat</button>
+    </section>
+    <p id="set-durum" role="status" hidden></p>
+    <div class="yerlesim">
+      <section class="panel alistirma" aria-labelledby="baslik">
+        <h2 id="baslik" tabindex="-1">Alıştırma</h2>
+        <p id="soru"></p>
+        <figure id="sema"></figure>
+        <form id="yanit-form">
+          <label for="yanit">Yanıtın</label>
+          <div class="yanit-satiri">
+            <input id="yanit" maxlength="160" autocomplete="off" spellcheck="false" aria-describedby="ornek" required>
+            <button type="submit" class="birincil">Kontrol et</button>
+          </div>
+          <p class="not" id="ornek"></p>
+        </form>
+        <p id="geri-bildirim" class="geri-bildirim" role="status"></p>
+        <ol id="ipuclari" aria-label="İpuçları" aria-live="polite"></ol>
+        <div class="dugmeler">
+          <button id="ipucu" type="button">İpucu göster</button>
+          <button id="yeni" type="button">Yeni soru</button>
+          <button id="paylas" type="button">Soru bağlantısını kopyala</button>
+        </div>
+        <p id="paylas-durum" role="status"></p>
+        <div id="baglanti-alani" hidden>
+          <label for="baglanti">Soru bağlantısı</label>
+          <input id="baglanti" readonly>
+        </div>
+      </section>
+      <aside class="yan">
+        <details class="panel">
+          <summary>Laboratuvar notu</summary>
+          <p id="teori"></p>
+        </details>
+        <details class="panel">
+          <summary>Claude ile çalış</summary>
+          <p>İstemi kendi Claude hesabında açıp gelen JSON yanıtını buraya yapıştırabilirsin.</p>
+          <button id="claude" type="button">Claude’da aç</button>
+          <p id="claude-durum" role="status"></p>
+          <div id="istem-alani" hidden>
+            <label for="istem">Claude istemi</label>
+            <textarea id="istem" readonly rows="6"></textarea>
+          </div>
+          <form id="claude-form">
+            <label for="claude-yanit">Claude’un yanıtı</label>
+            <textarea id="claude-yanit" rows="5" maxlength="100000" required></textarea>
+            <button type="submit">Yanıtı incele</button>
+          </form>
+          <p id="claude-sonuc" role="status"></p>
+          <div id="claude-metin"></div>
+        </details>
+        <details class="panel" open>
+          <summary>İlerleme</summary>
+          <table>
+            <thead><tr><th scope="col">Tür</th><th scope="col">Doğru / Deneme</th></tr></thead>
+            <tbody id="ilerleme"></tbody>
+          </table>
+          <p class="not">İlerlemen tarayıcıda kalır. Kutuyu işaretlersen sonraki ziyaretler için bu tarayıcıya kaydedilir. Claude yalnızca panodan gönderdiğin metni alır.</p>
+          <label class="onay"><input id="onay" type="checkbox"> İlerlememi bu tarayıcıda sakla</label>
+          <button id="sil" type="button">Verilerimi sil</button>
+          <p id="veri-durum" role="status"></p>
+        </details>
+      </aside>
+    </div>
+    <noscript>Alıştırmalar için JavaScript’i etkinleştir.</noscript>
+  </main>
+  <footer class="kapsayici">
+    <p id="cevrimdisi" role="status">Sayfa bir kez açıldıktan sonra çevrimdışı da çalışır.</p>
+    <a href="https://oguzhankaygin.github.io/ogrenci-proje-baslangic/#araclar">Diğer ücretsiz öğrenci araçları</a>
+  </footer>
+</body>
+</html>
