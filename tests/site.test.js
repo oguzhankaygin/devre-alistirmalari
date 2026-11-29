@@ -68,14 +68,14 @@ test('Service worker PNG dosyaları yokken kurulur ve eski kendi önbelleğini s
     fetch: async () => new Response(null, {status: 404}),
     caches: {
       open: async () => ({addAll: async dosyalar => { kurulan = [...dosyalar]; }}),
-      keys: async () => ['baska-v1', 'devre-alistirmalari-v0', 'devre-alistirmalari-v1'],
+      keys: async () => ['baska-v1', 'devre-alistirmalari-v0', 'devre-alistirmalari-v1', 'devre-alistirmalari-v2'],
       delete: async anahtar => silinen.push(anahtar)
     }
   });
   await new Promise(resolve => dinleyiciler.install({waitUntil: resolve}));
   await new Promise(resolve => dinleyiciler.activate({waitUntil: resolve}));
   assert.ok(kurulan.includes('./lib/devre.js'));
-  assert.deepEqual(silinen, ['devre-alistirmalari-v0']);
+  assert.deepEqual(silinen, ['devre-alistirmalari-v0', 'devre-alistirmalari-v1']);
 });
 
 test('Service worker ağ önceliği, çevrimdışı geri dönüş ve istek kapsamı', async () => {
