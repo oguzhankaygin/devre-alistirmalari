@@ -28,6 +28,14 @@ test('Çevre metni, kod bloğu ve dizgi içindeki parantezleri ayrıştırır', 
   });
 });
 
+test('Eşi olmayan parantez sonraki geçerli JSON yanıtını engellemez', () => {
+  for (const onsoz of ['Direnç kümesi {R1, R2 gibi düşün.\n', 'Not: {"a" ve devamı\n', '{'.repeat(5)]) {
+    for (const govde of [json('Ohm yasası.'), '```json\n' + json('Ohm yasası.') + '\n```']) {
+      assert.equal(yanitAyikla(onsoz + govde, '2 mA', soru).aciklama, 'Ohm yasası.', onsoz);
+    }
+  }
+});
+
 test('Şema, alan türleri ve uzunluk sınırları doğrulanır', () => {
   for (const metin of [
     'bozuk JSON', json(''), json('a'.repeat(3001)), json('a', ['b'.repeat(601)]),
