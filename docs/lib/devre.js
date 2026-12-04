@@ -1,6 +1,8 @@
 import {ayristir, yakin, yaz} from './birim.js';
 
-export const turler = {
+import {mantikSorusu, mantikTurleri, mantikYanitKontrol} from './mantik.js';
+
+export const elektrikTurleri = {
   ohm: ['Ohm yasası', 'V = IR. Volt (V), amper (A) ve ohm (Ω) kullanılır. 6 V / 2 kΩ = 3 mA.'],
   seri: ['Seri dirençler', 'Rₑ = R₁ + R₂. Akım ortaktır, Vᵢ = IRᵢ. 6 V altında 1 kΩ ve 2 kΩ seri ise I = 2 mA, V₂ = 4 V.'],
   paralel: ['Paralel dirençler', '1/Rₑ = 1/R₁ + 1/R₂. Gerilim ortaktır, Iᵢ = V/Rᵢ. 6 V altında 1 kΩ ve 2 kΩ paralel ise Rₑ ≈ 667 Ω ve I₂ = 3 mA.'],
@@ -10,6 +12,8 @@ export const turler = {
   rc: ['RC devresi', 'τ = RC, zaman saniye (s), kapasite farad (F). Şarjda Vc = V(1 − e⁻ᵗ⁄ᵗᵃᵘ), deşarjda Vc = V·e⁻ᵗ⁄ᵗᵃᵘ. 1 kΩ ve 1 µF için τ = 1 ms.'],
   kirchhoff: ['Kirchhoff çevre akımı', 'Bir çevrede gerilim değişimleri toplamı sıfırdır. Saat yönünde 9 V yükseliş ve 3 V düşüş varsa 2 kΩ üzerinden I = 3 mA akar. Negatif akım ters yöndedir.']
 };
+
+export const turler = {...elektrikTurleri, ...mantikTurleri};
 
 export function prng(tohum) {
   let durum = 2166136261;
@@ -39,6 +43,7 @@ export function cramer(a, b, c, d, e, f) {
 
 export function soruUret(tur, tohum) {
   const rastgele = prng(tohum);
+  if (Object.hasOwn(mantikTurleri, tur)) return mantikSorusu(tur, tohum, rastgele);
   const tam = (min, max) => min + Math.floor(rastgele() * (max - min + 1));
   const sec = liste => liste[tam(0, liste.length - 1)];
   const dekad = tam(0, 4);
@@ -173,6 +178,7 @@ export function agacMetni(agac, gizle) {
 }
 
 export function yanitKontrol(soru, metin) {
+  if (soru.mantik) return mantikYanitKontrol(soru, metin);
   const {deger, hata} = ayristir(metin, soru.birim);
   if (hata) return {durum: hata};
   if (yakin(deger, soru.cevap, soru.tolerans)) return {durum: 'dogru'};

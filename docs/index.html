@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102743">
-  <meta name="description" content="Temel elektrik devreleri için Türkçe, çevrimdışı çalışabilen etkileşimli alıştırmalar.">
+  <meta name="description" content="Elektrik devreleri ve dijital mantık için Türkçe, çevrimdışı çalışabilen etkileşimli alıştırmalar.">
   <title>Devre Laboratuvarı</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./ikon.svg" type="image/svg+xml">
@@ -16,13 +16,14 @@
   <header class="ust">
     <div class="kapsayici">
       <h1>Devre Laboratuvarı</h1>
-      <p>Temel elektrik devrelerini çöz, adım adım geri bildirim al.</p>
+      <p>Elektrik devrelerini ve dijital mantık sorularını çöz, adım adım geri bildirim al.</p>
     </div>
   </header>
   <main class="kapsayici">
     <section class="araclar" aria-label="Alıştırma ayarları">
       <div><label for="tur">Alıştırma türü</label><select id="tur"></select></div>
       <button id="set" type="button">10 soruluk set başlat</button>
+      <button id="set-yazdir" type="button">Seti yazdır</button>
     </section>
     <p id="set-durum" role="status" hidden></p>
     <div class="yerlesim">
@@ -30,8 +31,10 @@
         <h2 id="baslik" tabindex="-1">Alıştırma</h2>
         <p id="soru"></p>
         <figure id="sema"></figure>
+        <div id="harita"></div>
         <form id="yanit-form">
-          <label for="yanit">Yanıtın</label>
+          <label id="yanit-etiket" for="yanit">Yanıtın</label>
+          <div id="bit-yanitlari"></div>
           <div class="yanit-satiri">
             <input id="yanit" maxlength="160" autocomplete="off" spellcheck="false" aria-describedby="ornek" required>
             <button type="submit" class="birincil">Kontrol et</button>
@@ -39,6 +42,10 @@
           <p class="not" id="ornek"></p>
         </form>
         <p id="geri-bildirim" class="geri-bildirim" role="status"></p>
+        <details id="cozum" hidden>
+          <summary>Adım adım çözüm</summary>
+          <div id="cozum-icerik" tabindex="0" role="region" aria-label="Çözüm adımları"></div>
+        </details>
         <ol id="ipuclari" aria-label="İpuçları" aria-live="polite"></ol>
         <div class="dugmeler">
           <button id="ipucu" type="button">İpucu göster</button>
@@ -88,6 +95,7 @@
     </div>
     <noscript>Alıştırmalar için JavaScript’i etkinleştir.</noscript>
   </main>
+  <div id="yazdirma"></div>
   <footer class="kapsayici">
     <p id="cevrimdisi" role="status">Sayfa bir kez açıldıktan sonra çevrimdışı da çalışır.</p>
     <a href="https://oguzhankaygin.github.io/ogrenci-proje-baslangic/#araclar">Diğer ücretsiz öğrenci araçları</a>

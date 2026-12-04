@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {ayristir, yakin, yaz} from '../docs/lib/birim.js';
-import {cramer, direnc, esdeger, grup, prng, soruUret, turler, yanitKontrol} from '../docs/lib/devre.js';
+import {cramer, direnc, esdeger, grup, prng, soruUret, elektrikTurleri as turler, yanitKontrol} from '../docs/lib/devre.js';
 import {semaUret} from '../docs/lib/sema.js';
 
 test('Tohum aynı diziyi ve soruyu üretir', () => {

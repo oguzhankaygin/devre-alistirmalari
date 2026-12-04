@@ -1,8 +1,10 @@
-const ONBELLEK = 'devre-alistirmalari-v2';
+const ONBELLEK = 'devre-alistirmalari-v3';
 const ONEK = 'devre-alistirmalari-';
 const DOSYALAR = [
   './', './.nojekyll', './index.html', './stil.css', './app.js', './sw.js',
   './lib/birim.js', './lib/devre.js', './lib/sema.js', './lib/claude.js', './lib/oturum.js',
+  './lib/mantik.js', './lib/kapi-svg.js',
+  './lib/json-adaylari.js',
   './manifest.webmanifest', './ikon.svg', './ikon-192.png', './ikon-512.png'
 ];
 const PNG_DOSYALARI = ['./ikon-192.png', './ikon-512.png'];

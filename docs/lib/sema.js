@@ -1,3 +1,4 @@
+import {kapiSvgUret} from './kapi-svg.js';
 import {yaz} from './birim.js';
 
 function boyut(agac) {
@@ -9,6 +10,7 @@ function boyut(agac) {
 }
 
 export function semaUret(soru) {
+  if (soru.mantik) return soru.agac ? kapiSvgUret(soru.agac) : null;
   const dugumler = [];
   const ekle = (etiket, nitelikler, metin) => dugumler.push({etiket, nitelikler, metin});
   const cizgi = (x1, y1, x2, y2) => ekle('line', {x1, y1, x2, y2});

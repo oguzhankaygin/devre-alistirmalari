@@ -4,6 +4,7 @@ export const birimDeseni = '(?:[pnuµμmkM]?[ΩΩAVWFs]|[pnuµμmkM]?ohm)';
 const desen = new RegExp(`^(${sayiDeseni})\\s*([pnuµμmkM]?)\\s*(Ω|Ω|A|V|W|F|s|ohm)?$`);
 
 export function ayristir(metin, beklenen) {
+  if (metin.length > 160) return {hata: 'biçim'};
   const eslesme = desen.exec(metin.normalize('NFKC').trim());
   if (!eslesme) return {hata: 'biçim'};
   const [, sayi, onEk, ek] = eslesme;

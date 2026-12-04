@@ -1,4 +1,5 @@
-import {soruUret, turler} from './devre.js';
+import {mantikTurleri} from './mantik.js';
+import {elektrikTurleri, soruUret, turler} from './devre.js';
 
 export const setUzunlugu = 10;
 export const turAdlari = Object.keys(turler);
@@ -31,10 +32,24 @@ export function setOzeti(set) {
 }
 
 export function yeniSoruUret(tur, tohum, onceki) {
+  const icerik = soru => soru.mantik ? soru.metin + '\n' + soru.veri : soru.metin;
   let sonraki = soruUret(tur, tohum);
   for (let tekrar = 1; onceki?.tur === tur &&
-    (String(sonraki.tohum) === String(onceki.tohum) || sonraki.metin === onceki.metin); tekrar++) {
+    (String(sonraki.tohum) === String(onceki.tohum) || icerik(sonraki) === icerik(onceki)); tekrar++) {
     sonraki = soruUret(tur, `${tohum}-${tekrar}`);
   }
   return sonraki;
+}
+
+export function setSorulari(tur, tohum) {
+  const mantik = Object.hasOwn(mantikTurleri, tur);
+  const turler = Object.keys(mantik ? mantikTurleri : elektrikTurleri);
+  const baslangic = mantik ? turler.indexOf(tur) : 0;
+  const sorular = [];
+  for (let i = 0; i < setUzunlugu; i++) {
+    const soruTuru = turler[(baslangic + i) % turler.length];
+    const onceki = sorular.findLast(soru => soru.tur === soruTuru);
+    sorular.push(yeniSoruUret(soruTuru, `${tohum}-${i + 1}`, onceki));
+  }
+  return sorular;
 }
