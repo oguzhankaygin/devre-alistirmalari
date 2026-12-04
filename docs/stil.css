@@ -90,6 +90,8 @@ footer { padding-block: 1.5rem; }
 input, select, textarea { font-size: max(1rem, 16px); }
 .araclar > div, select { max-width: 100%; }
 .kapi-kabi { overflow-x: auto; }
+.sema-ipucu { margin: .25rem 0 0; font-size: .9rem; }
+.sema-ipucu::before { content: "↔ "; }
 svg path { fill: none; stroke: currentColor; stroke-width: 2; }
 .mantik-tablosu { margin-bottom: .75rem; font-variant-numeric: tabular-nums; }
 .mantik-tablosu caption { font-weight: 650; text-align: left; }

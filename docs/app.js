@@ -230,9 +230,18 @@ function goster(yeniSoru, odaklan = true) {
   if (kapi) al('sema').tabIndex = 0;
   else al('sema').removeAttribute('tabindex');
   al('sema').replaceChildren(...(sekil ? [svgOlustur(soru)] : []));
+  kaydirmaIpucu();
   setDurumu();
   if (odaklan) al('baslik').focus();
 }
+
+// Dar ekranda kapı şeması kendi kabında kayar; kaydırılabileceğini görünür kıl.
+function kaydirmaIpucu() {
+  const sema = al('sema');
+  al('sema-ipucu').hidden = !(sema.classList.contains('kapi-kabi') && !sema.hidden
+    && sema.scrollWidth > sema.clientWidth + 1);
+}
+addEventListener('resize', kaydirmaIpucu);
 
 const rastgeleTohum = () => crypto.getRandomValues(new Uint32Array(2)).join('-');
 

@@ -1,4 +1,4 @@
-const ONBELLEK = 'devre-alistirmalari-v3';
+const ONBELLEK = 'devre-alistirmalari-v4';
 const ONEK = 'devre-alistirmalari-';
 const DOSYALAR = [
   './', './.nojekyll', './index.html', './stil.css', './app.js', './sw.js',
