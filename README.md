@@ -6,7 +6,7 @@ Mühendislik, fen ve programlama odaklı okullarda temel elektrik devrelerini ö
 
 ## Üç kullanım yolu
 
-1. **Çevrimdışı alıştırma.** Türü seçip SVG devresini incele. Yanıtını `4,7 kΩ`, `2,2 mA` veya `1e-3 A` biçiminde girebilirsin. Soru bağlantısı aynı tür ve tohumu taşır. On soruluk setin sonunda çözdüğün soru sayısını ve ilk deneme sonucunu görürsün.
+1. **Çevrimdışı alıştırma.** Türü seçip SVG devresini incele. Yanıtını `4,7 kΩ`, `2,2 mA` veya `1e-3 A` biçiminde girebilirsin; `4.7K`, `4k7`, `5v`, `2,2ma`, `3 amper`, `2 sn` gibi gündelik yazımlar da kabul edilir. Soru bağlantısı aynı tür ve tohumu taşır. On soruluk setin sonunda çözdüğün soru sayısını ve ilk deneme sonucunu görürsün.
 2. **Claude’da aç.** Düğme, soru ve yanıt bağlamını içeren Sokratik istemi kopyalar ve Claude’u ayrı sekmede açar. Panoya erişilemiyorsa istemi alandan kopyala. Kendi Claude hesabında yeni bir sohbete yapıştır.
 3. **Claude’un yanıtını yapıştır.** JSON yanıtını uygulamaya yapıştır ve incele. Uygulama alanları ve alıntıları doğrular, olası sayısal uyuşmazlığı işaretler.
 

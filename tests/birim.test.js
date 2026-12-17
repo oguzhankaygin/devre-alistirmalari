@@ -13,10 +13,19 @@ test('Virgül/nokta, bilimsel gösterim, SI ön ekleri ve örtük birim', () => 
 });
 
 test('Biçim hatası ve yanlış boyut ayrı sonuç verir', () => {
-  for (const metin of ['', '4,7.1 V', '1e400 A', 'NaN', '4 kkΩ', '2 A + 1', '1KΩ', '0x20'])
+  for (const metin of ['', '4,7.1 V', '1e400 A', 'NaN', '4 kkΩ', '2 A + 1', '0x20', '4.7 kilo ohm', '4k7k', '1 000 Ω', '2 Ah'])
     assert.deepEqual(ayristir(metin, 'Ω'), {hata: 'biçim'}, metin);
   assert.deepEqual(ayristir('2,2 mA', 'V'), {hata: 'boyut'});
   assert.deepEqual(ayristir('4 MΩ', 'A'), {hata: 'boyut'});
+});
+
+test('Öğrencinin gündelik yazımları: K, 4k7, küçük harf birim, birim adı, eksi işareti, son nokta', () => {
+  for (const [metin, birim, beklenen] of [
+    ['4.7K', 'Ω', 4700], ['1KΩ', 'Ω', 1000], ['4k7', 'Ω', 4700], ['2R2', 'Ω', 2.2], ['1M5 Ω', 'Ω', 1.5e6],
+    ['4,7 kOhm', 'Ω', 4700], ['2,2ma', 'A', 0.0022], ['5v', 'V', 5], ['5 Volt', 'V', 5], ['3 amper', 'A', 3],
+    ['0,5 watt', 'W', 0.5], ['10 nf', 'F', 1e-8], ['2 sn', 's', 2], ['3 SANİYE', 's', 3], ['−2 V', 'V', -2], ['2,5 Ω.', 'Ω', 2.5]
+  ]) assert.ok(yakin(ayristir(metin, birim).deger, beklenen, 1e-12), metin);
+  assert.deepEqual(ayristir('5 volt', 'A'), {hata: 'boyut'});
 });
 
 test('Göreli tolerans, sıfır ve işaret', () => {
